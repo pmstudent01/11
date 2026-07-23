@@ -7,19 +7,41 @@ pathVariables:
 auth:
   type: jwt
   credentials:
-    isSecretBase64Encoded: true
-    secret: "{{jwtSecret}}"
     algorithm: HS256
-    payload: "{}"
+    secret: "{{jwtSecret}}"
+    isSecretBase64Encoded: true
     addTokenTo: header
-    headerPrefix: Bearer
+    payload: "{}"
     queryParamKey: token
     header: "{}"
+    headerPrefix: Bearer
 scripts:
   - type: afterResponse
-    code: |-
+    code: |
+      function isValidVIN(vin) {
+
+          //Define the regex for a validly-formatted VIN
+          // Regex explanation:
+          // ^      - start of the string
+          // [A-HJ-NPR-Z0-9]{17} - matches exactly 17 characters that are A-H, J-N, P-R, T-Z (uppercase only), or 0-9
+          // $      - end of the string
+          const validVINRegex = /^[A-HJ-NPR-Z0-9]{17}$/i; // The 'i' flag makes it case-insensitive
+          
+          //return true if the VIN is a valid format
+          return validVINRegex.test(vin);
+      }
+
+
+      const qa_workshop_package = console.log("hello World")
+
+      var jsonData = pm.response.json();
+
       pm.test("Status code is 200", function () {
           pm.response.to.have.status(200);
+      });
+
+      pm.test("Valid VIN", function () {
+      pm.expect(isValidVIN(jsonData.vehicle.vin)).to.be.true
       });
     language: text/javascript
 order: 2000

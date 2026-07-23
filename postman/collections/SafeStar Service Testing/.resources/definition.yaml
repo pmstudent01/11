@@ -1,25 +1,20 @@
 $kind: collection
-name: SafeStar Service Testing
-description: "A reusable testing template for the SafeStar Service API. Provides
-  a structured starting point for building out a full test suite, organized into
-  five test categories: Functional Tests, Integration Tests, Performance Tests,
-  Validation/Schema Tests, and Workflow Tests. The Workflow Tests folder
-  includes two pre-built end-to-end scenarios — a complete successful startup
-  and safety check flow, and a student challenge scenario covering error
-  handling and diagnostic reporting — each with Setup and Teardown steps."
+description: "A reusable testing template for the SafeStar Service API. Provides a structured starting point for building out a full test suite, organized into five test categories: Functional Tests, Integration Tests, Performance Tests, Validation/Schema Tests, and Workflow Tests. The Workflow Tests folder includes two pre-built end-to-end scenarios — a complete successful startup and safety check flow, and a student challenge scenario covering error handling and diagnostic reporting — each with Setup and Teardown steps."
 variables:
   driverID: "1001"
   vehicleID: "1002"
   safetyScanID: ""
   diagnosticRunID: ""
 auth:
-  type: jwt
-  credentials:
-    isSecretBase64Encoded: true
-    secret: "{{jwtSecret}}"
-    algorithm: HS256
-    payload: "{}"
-    addTokenTo: header
-    headerPrefix: Bearer
-    queryParamKey: token
-    header: "{}"
+  - id: b9daba39-9d33-46e8-b85e-e4877673b8c6
+    type: jwt
+    name: jwt auth
+    credentials:
+      algorithm: HS256
+      secret: "{{jwtSecret}}"
+      isSecretBase64Encoded: true
+      addTokenTo: header
+      payload: "{}"
+      queryParamKey: token
+      header: "{}"
+      headerPrefix: Bearer

@@ -1,9 +1,15 @@
+owner: "56659492"
+team: "24838337"
+lastUpdatedBy: "56659492"
+lastRevision: 1784828189000
 name: Test
+color: 60
 values:
   - key: baseUrl
-    value: 'https://demo.postman-academy.com/v1/safestar-test'
+    value: https://demo.postman-academy.com/v1/safestar-test
     enabled: true
   - key: jwtSecret
     value: YS1zdHJpbmctc2VjcmV0LWF0LWxlYXN0LTI1Ni1iaXRzLWxvbmc=
     enabled: true
-color: 60
+createdAt: 2026-07-23T17:21:59.000Z
+updatedAt: 2026-07-23T17:36:29.000Z
