@@ -1,14 +1,15 @@
 $kind: collection
-name: Workflow Tests
 auth:
-  type: jwt
-  credentials:
-    isSecretBase64Encoded: true
-    secret: "{{jwtSecret}}"
-    algorithm: HS256
-    payload: "{}"
-    addTokenTo: header
-    headerPrefix: Bearer
-    queryParamKey: token
-    header: "{}"
+  - id: 51eccd6c-27fe-45c3-86e2-8eaed2eaae52
+    type: jwt
+    name: jwt auth
+    credentials:
+      algorithm: HS256
+      secret: "{{jwtSecret}}"
+      isSecretBase64Encoded: true
+      addTokenTo: header
+      payload: "{}"
+      queryParamKey: token
+      header: "{}"
+      headerPrefix: Bearer
 order: 1000
